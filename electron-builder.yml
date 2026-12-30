@@ -1,0 +1,21 @@
+appId: com.appmetas.desktop
+productName: FocusFlow
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+# Usa o Electron já instalado no projeto, em vez de baixar outra cópia para a pasta do usuário.
+electronDist: node_modules/electron/dist
+electronLanguages: [pt-BR, en-US]
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  artifactName: ${productName}-Setup-${version}.${ext}

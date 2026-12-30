@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+/* Cores da paleta "Chocolate truffle". Um tema escuro só precisa redefinir estas variáveis. */
+@theme {
+  --font-sans: 'Figtree Variable', 'Segoe UI', sans-serif;
+  --color-cocoa: #38240d;
+  --color-brand: #713600;
+  --color-brand-hover: #5a2b00;
+  --color-ember: #c05800;
+  --color-cream: #fdfbd4;
+  --color-paper: #fffdf6;
+  --color-surface: #ffffff;
+  --color-line: #eee4d6;
+  --color-track: #eadfce;
+  --color-muted: #75624d;
+  --color-danger: #a32a1c;
+  --shadow-card: 0 1px 2px rgb(56 36 13 / 0.04), 0 6px 20px rgb(56 36 13 / 0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-cocoa font-sans antialiased;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+  }
+  dialog::backdrop {
+    background: rgb(56 36 13 / 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .field {
+    @apply border-line bg-surface w-full rounded-lg border px-3 py-2 text-sm;
+  }
+}
